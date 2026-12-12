@@ -3,214 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&#1502;&#1495;&#1513;&#1489;&#1493;&#1503; &#1492;&#1510;&#1506;&#1514; &#1502;&#1495;&#1497;&#1512; &#1500;&#1490;&#1497;&#1504;&#1493;&#1503;</title>
+  <title>מחשבון הצעת מחיר לגינון ועיצוב חצר</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    :root {
+      --bg: #eef3ef;
+      --card: #ffffff;
+      --surface: #f6faf7;
+      --ink: #16261d;
+      --muted: #52685b;
+      --brand: #1b5e37;
+      --brand-dark: #124226;
+      --accent: #3b8d5c;
+      --accent-soft: #e4f2ea;
+      --border: #d5e2d9;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --mail: #1e40af;
+      --mail-hover: #1e3a8a;
+      --shadow: 0 18px 45px rgba(17, 42, 27, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Heebo", Arial, Helvetica, sans-serif;
+    }
+
     body {
       margin: 0;
-      padding: 20px;
-      background: #f3f6f4;
-      color: #1d2b22;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      background:
+        radial-gradient(circle at top right, rgba(59, 141, 92, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(27, 94, 55, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--ink);
       direction: rtl;
     }
-    .box {
-      max-width: 560px;
+
+    .container {
+      max-width: 640px;
       margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d4e0d8;
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
     }
-    h1 {
+
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand) 65%, var(--accent));
+      color: #ffffff;
+      border-radius: 20px 20px 0 0;
+      padding: 26px 24px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f3fbf6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1 {
       margin: 0 0 8px;
-      font-size: 22px;
-      color: #1f5c36;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
     }
-    p.sub {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: #4d6154;
+
+    .hero p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
     }
-    label {
-      display: block;
-      margin: 12px 0 6px;
-      font-weight: bold;
-      font-size: 14px;
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     input[type="number"],
     input[type="text"],
     select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #b9cbc0;
-      border-radius: 8px;
-      font-size: 15px;
-      background: #fbfdfb;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
-    .checks {
-      margin-top: 10px;
-      display: grid;
-      gap: 8px;
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59, 141, 92, 0.14);
     }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      background: #f7faf8;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #e1ebe4;
-    }
-    .check-item input { width: auto; margin: 0; }
-    .total-box {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #e9f4ed;
-      border: 1px solid #b8d8c4;
-      font-size: 18px;
-      font-weight: bold;
-      color: #144727;
-      text-align: center;
-    }
-    .actions {
-      margin-top: 14px;
+
+    .addons-grid {
       display: grid;
       gap: 10px;
     }
-    button, a.btn-wa {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .addon-item:hover {
+      border-color: var(--accent);
+      background: #f1f8f3;
+    }
+
+    .addon-item.active {
+      border-color: var(--brand);
+      background: var(--accent-soft);
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .addon-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--brand);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .addon-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .addon-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      background: #ffffff;
+      border: 1px solid #c6ddd0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .card, .hero {
+        padding: 20px 18px;
+      }
+    }
+
+    .summary-box {
+      background: linear-gradient(180deg, #f2f9f4 0%, #e6f3ea 100%);
+      border: 1.5px solid #bddac8;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+
+    .breakdown {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      border-top: 1px dashed #b3d2be;
+    }
+
+    .total-label {
       font-size: 15px;
-      font-weight: bold;
-      text-align: center;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .total-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .actions {
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
+      transition: transform 0.12s, background-color 0.2s, box-shadow 0.2s;
     }
-    .btn-calc { background: #226b3e; color: #fff; }
-    .btn-send { background: #1d4ed8; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-mail {
+      background: var(--mail);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.18);
+    }
+
+    .btn-mail:hover {
+      background: var(--mail-hover);
+    }
+
     .status {
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
       text-align: center;
-      color: #1f5c36;
-      min-height: 18px;
+      min-height: 20px;
+      color: var(--brand-dark);
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>&#1502;&#1495;&#1513;&#1489;&#1493;&#1503; &#1492;&#1506;&#1512;&#1499;&#1514; &#1506;&#1489;&#1493;&#1491;&#1514; &#1490;&#1497;&#1504;&#1493;&#1503;</h1>
-    <p class="sub">&#1492;&#1494;&#1504;&#1493; &#1504;&#1514;&#1493;&#1504;&#1497;&#1501; &#1500;&#1511;&#1489;&#1500;&#1514; &#1492;&#1506;&#1512;&#1499;&#1514; &#1502;&#1495;&#1497;&#1512; &#1512;&#1488;&#1513;&#1493;&#1504;&#1497;&#1514; &#1493;&#1513;&#1500;&#1497;&#1495;&#1514; &#1508;&#1512;&#1496;&#1497;&#1501;.</p>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">הערכת מחיר מיידית לגינה</div>
+      <h1>מחשבון הצעת מחיר לעבודות גינון</h1>
+      <p>התאימו את השטח, סוג העבודה והתוספות כדי לקבל אומדן מחיר מהיר ושליחת פרטים ישירות לוואטסאפ או למייל.</p>
+    </header>
 
-    <label for="area">&#1513;&#1496;&#1495; &#1492;&#1490;&#1497;&#1504;&#1492; (&#1489;&#1502;&quot;&#1512;):</label>
-    <input type="number" id="area" value="50" min="1" step="1" />
+    <main class="card">
+      <div class="section">
+        <div class="field-label">
+          <label for="area">שטח הגינה (במ"ר)</label>
+          <span class="field-hint">חישוב אוטומטי בזמן אמת</span>
+        </div>
+        <input type="number" id="area" value="30" min="1" step="1" />
+      </div>
 
-    <label for="serviceType">&#1505;&#1493;&#1490; &#1506;&#1489;&#1493;&#1491;&#1492; &#1512;&#1488;&#1513;&#1497;:</label>
-    <select id="serviceType">
-      <option value="45">&#1488;&#1495;&#1494;&#1511;&#1492; &#1493;&#1490;&#1497;&#1494;&#1501; (45 &#1513;&quot;&#1495; &#1500;&#1502;&quot;&#1512;)</option>
-      <option value="95">&#1492;&#1511;&#1502;&#1514; &#1490;&#1497;&#1504;&#1492; &#1495;&#1491;&#1513;&#1492; (95 &#1513;&quot;&#1495; &#1500;&#1502;&quot;&#1512;)</option>
-      <option value="65">&#1513;&#1497;&#1511;&#1493;&#1501; &#1493;&#1495;&#1497;&#1491;&#1493;&#1513; &#1490;&#1497;&#1504;&#1492; (65 &#1513;&quot;&#1495; &#1500;&#1502;&quot;&#1512;)</option>
-    </select>
+      <div class="section">
+        <div class="field-label">
+          <label for="serviceType">סוג עבודה ראשי</label>
+        </div>
+        <select id="serviceType">
+          <option value="45">אחזקה וגיזום שוטף (45 ש"ח למ"ר)</option>
+          <option value="65" selected>שיקום וחידוש גינה (65 ש"ח למ"ר)</option>
+          <option value="95">הקמת גינה חדשה (95 ש"ח למ"ר)</option>
+        </select>
+      </div>
 
-    <label>&#1514;&#1493;&#1505;&#1508;&#1493;&#1514; &#1504;&#1493;&#1505;&#1508;&#1493;&#1514;:</label>
-    <div class="checks">
-      <label class="check-item">
-        <input type="checkbox" id="irrigation" value="400" />
-        <span>&#1502;&#1506;&#1512;&#1499;&#1514; &#1492;&#1513;&#1511;&#1497;&#1497;&#1492; (+400 &#1513;&quot;&#1495;)</span>
-      </label>
-      <label class="check-item">
-        <input type="checkbox" id="artificialGrass" value="850" />
-        <span>&#1491;&#1513;&#1488; &#1505;&#1497;&#1504;&#1496;&#1496;&#1497; / &#1514;&#1495;&#1502;&#1492; (+850 &#1513;&quot;&#1495;)</span>
-      </label>
-      <label class="check-item">
-        <input type="checkbox" id="weedClear" value="300" />
-        <span>&#1508;&#1497;&#1504;&#1493;&#1497; &#1490;&#1494;&#1501; &#1493;&#1506;&#1513;&#1489;&#1497;&#1489;&#1492; (+300 &#1513;&quot;&#1495;)</span>
-      </label>
-    </div>
+      <div class="section">
+        <div class="field-label">
+          <span>תוספות ושדרוגים</span>
+          <span class="field-hint">אופציונלי</span>
+        </div>
+        <div class="addons-grid">
+          <label class="addon-item active" id="wrap-irrigation">
+            <span class="addon-left">
+              <input type="checkbox" id="irrigation" value="400" checked />
+              <span class="addon-title">מערכת השקיה</span>
+            </span>
+            <span class="addon-price">+400 ש"ח</span>
+          </label>
 
-    <label for="clientName">&#1513;&#1501; &#1502;&#1500;&#1488;:</label>
-    <input type="text" id="clientName" placeholder="&#1492;&#1511;&#1500;&#1491; &#1513;&#1501;" />
+          <label class="addon-item" id="wrap-artificialGrass">
+            <span class="addon-left">
+              <input type="checkbox" id="artificialGrass" value="850" />
+              <span class="addon-title">דשא סינטטי / תחמה</span>
+            </span>
+            <span class="addon-price">+850 ש"ח</span>
+          </label>
 
-    <label for="clientPhone">&#1496;&#1500;&#1508;&#1493;&#1503; &#1500;&#1495;&#1494;&#1512;&#1492;:</label>
-    <input type="text" id="clientPhone" placeholder="050-0000000" />
+          <label class="addon-item active" id="wrap-weedClear">
+            <span class="addon-left">
+              <input type="checkbox" id="weedClear" value="300" checked />
+              <span class="addon-title">פינוי גזם ועשביבה</span>
+            </span>
+            <span class="addon-price">+300 ש"ח</span>
+          </label>
+        </div>
+      </div>
 
-    <div class="total-box" id="totalBox">&#1505;&#1492;&quot;&#1499; &#1492;&#1506;&#1512;&#1499;&#1492;: 2,250 &#1513;&quot;&#1495;</div>
+      <div class="section">
+        <div class="grid-2">
+          <div>
+            <div class="field-label">
+              <label for="clientName">שם מלא</label>
+            </div>
+            <input type="text" id="clientName" placeholder="לדוגמה: דביר מליחי" />
+          </div>
 
-    <div class="actions">
-      <button type="button" class="btn-calc" onclick="calcEstimate()">&#1495;&#1513;&#1489; &#1492;&#1506;&#1512;&#1499;&#1492;</button>
-      <button type="button" class="btn-send" onclick="sendFormSubmit()">&#1513;&#1500;&#1495; &#1508;&#1512;&#1496;&#1497;&#1501; &#1489;&#1502;&#1497;&#1497;&#1500;</button>
-      <a id="waLink" class="btn-wa" href="https://wa.me/?text=" target="_blank" rel="noopener">&#1513;&#1500;&#1495; &#1508;&#1512;&#1496;&#1497;&#1501; &#1489;&#1493;&#1493;&#1488;&#1496;&#1505;&#1488;&#1508;</a>
-    </div>
-    <div class="status" id="statusMsg"></div>
+          <div>
+            <div class="field-label">
+              <label for="clientPhone">טלפון לחזרה</label>
+            </div>
+            <input type="text" id="clientPhone" placeholder="054-3216668" />
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="breakdown">
+          <span id="baseBreakdown">בסיס: 30 מ"ר × 65 ש"ח = 1,950 ש"ח</span>
+          <span id="addonsBreakdown">תוספות: 700 ש"ח</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">הערכת מחיר משוערת:</span>
+          <span class="total-value" id="totalBox">2,650 ש"ח</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a id="waLink" class="btn btn-wa" href="https://wa.me/972543216668" target="_blank" rel="noopener">
+          <span>שלח פרטים וקבל הצעה בוואטסאפ</span>
+        </a>
+        <button type="button" class="btn btn-mail" onclick="sendFormSubmit()">
+          <span>שלח פרטים במייל</span>
+        </button>
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+      <div class="disclaimer">
+        ההערכה ראשונית ואינפורמטיבית בלבד, ועשויה להתעדכן לאחר בדיקת תנאי השטח בפועל.
+      </div>
+    </main>
   </div>
 
   <script>
     var FORM_SUBMIT_EMAIL = "Malihid123@gmail.com";
-    var WHATSAPP_PHONE = "972527802471";
+    var WHATSAPP_PHONE = "972543216668";
+
+    var addonConfigs = [
+      { id: "irrigation", wrapId: "wrap-irrigation", label: "מערכת השקיה (+400 ש\"ח)" },
+      { id: "artificialGrass", wrapId: "wrap-artificialGrass", label: "דשא סינטטי / תחמה (+850 ש\"ח)" },
+      { id: "weedClear", wrapId: "wrap-weedClear", label: "פינוי גזם ועשביבה (+300 ש\"ח)" }
+    ];
 
     function calcEstimate() {
-      var area = parseFloat(document.getElementById("area").value) || 0;
+      var area = Math.max(0, parseFloat(document.getElementById("area").value) || 0);
       var rate = parseFloat(document.getElementById("serviceType").value) || 0;
-      var total = area * rate;
+      var baseCost = area * rate;
+      var addonsCost = 0;
+      var selectedAddons = [];
 
-      ["irrigation", "artificialGrass", "weedClear"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el && el.checked) {
-          total += parseFloat(el.value) || 0;
+      addonConfigs.forEach(function (item) {
+        var el = document.getElementById(item.id);
+        var wrap = document.getElementById(item.wrapId);
+        var checked = !!(el && el.checked);
+        if (wrap) {
+          wrap.classList.toggle("active", checked);
+        }
+        if (checked) {
+          addonsCost += parseFloat(el.value) || 0;
+          selectedAddons.push(item.label);
         }
       });
 
-      var formatted = Math.round(total).toLocaleString("en-US");
-      document.getElementById("totalBox").innerHTML =
-        "&#1505;&#1492;&quot;&#1499; &#1492;&#1506;&#1512;&#1499;&#1492;: " + formatted + " &#1513;&quot;&#1495;";
+      var total = baseCost + addonsCost;
+      var formattedBase = Math.round(baseCost).toLocaleString("he-IL");
+      var formattedAddons = Math.round(addonsCost).toLocaleString("he-IL");
+      var formattedTotal = Math.round(total).toLocaleString("he-IL");
+
+      document.getElementById("baseBreakdown").textContent =
+        "בסיס: " + area + " מ\"ר × " + rate + " ש\"ח = " + formattedBase + " ש\"ח";
+      document.getElementById("addonsBreakdown").textContent =
+        "תוספות: " + formattedAddons + " ש\"ח";
+      document.getElementById("totalBox").textContent = formattedTotal + " ש\"ח";
 
       var name = document.getElementById("clientName").value.trim();
       var phone = document.getElementById("clientPhone").value.trim();
-      var serviceText = document.getElementById("serviceType").options[document.getElementById("serviceType").selectedIndex].text;
+      var serviceSelect = document.getElementById("serviceType");
+      var serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+      var addonsSummary = selectedAddons.length ? selectedAddons.join(", ") : "ללא תוספות";
 
-      var msg =
-        "&#1508;&#1504;&#1497;&#1497;&#1492; &#1502;&#1502;&#1495;&#1513;&#1489;&#1493;&#1503; &#1490;&#1497;&#1504;&#1493;&#1503;\n" +
-        "&#1513;&#1501;: " + (name || "-") + "\n" +
-        "&#1496;&#1500;&#1508;&#1493;&#1503;: " + (phone || "-") + "\n" +
-        "&#1513;&#1496;&#1495;: " + area + " &#1502;&quot;&#1512;\n" +
-        "&#1505;&#1493;&#1490; &#1506;&#1489;&#1493;&#1491;&#1492;: " + serviceText + "\n" +
-        "&#1492;&#1506;&#1512;&#1499;&#1492;: " + formatted + " &#1513;&quot;&#1495;";
+      var lines = [
+        "היי, אשמח לקבל הצעת מחיר לעבודת גינון:",
+        "• שם: " + (name || "לא צוין"),
+        "• טלפון: " + (phone || "לא צוין"),
+        "• שטח גינה: " + area + " מ\"ר",
+        "• סוג עבודה: " + serviceText,
+        "• תוספות: " + addonsSummary,
+        "• הערכת מחיר: " + formattedTotal + " ש\"ח"
+      ];
 
+      var msg = lines.join("\n");
       var cleanPhone = WHATSAPP_PHONE.replace(/\D/g, "");
       var waBase = cleanPhone ? ("https://wa.me/" + cleanPhone) : "https://wa.me/";
       document.getElementById("waLink").href = waBase + "?text=" + encodeURIComponent(msg);
-      return { area: area, rate: rate, total: formatted, name: name, phone: phone, serviceText: serviceText };
+
+      return {
+        area: area,
+        rate: rate,
+        total: formattedTotal + " ש\"ח",
+        name: name,
+        phone: phone,
+        serviceText: serviceText,
+        addonsSummary: addonsSummary
+      };
     }
 
     function sendFormSubmit() {
       var data = calcEstimate();
       var statusEl = document.getElementById("statusMsg");
-      statusEl.innerHTML = "&#1513;&#1493;&#1500;&#1495; &#1508;&#1512;&#1496;&#1497;&#1501;...";
+      statusEl.textContent = "שולח פרטים...";
 
       fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_SUBMIT_EMAIL), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify({
-          name: data.name || "&#1500;&#1488; &#1510;&#1493;&#1497;&#1503;",
-          phone: data.phone || "&#1500;&#1488; &#1510;&#1493;&#1497;&#1503;",
-          area_sqm: data.area,
-          service: data.serviceText,
-          estimated_total_ils: data.total
+          "שם מלא": data.name || "לא צוין",
+          "טלפון": data.phone || "לא צוין",
+          "שטח במ\"ר": data.area,
+          "סוג עבודה": data.serviceText,
+          "תוספות": data.addonsSummary,
+          "הערכת מחיר": data.total
         })
       })
-      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Network error");
+        return res.json();
+      })
       .then(function () {
-        statusEl.innerHTML = "&#1492;&#1508;&#1512;&#1496;&#1497;&#1501; &#1504;&#1513;&#1500;&#1495;&#1493; &#1489;&#1492;&#1510;&#1500;&#1495;&#1492;.";
+        statusEl.textContent = "הפרטים נשלחו בהצלחה! נחזור אליך בהקדם.";
       })
       .catch(function () {
-        statusEl.innerHTML = "&#1513;&#1490;&#1497;&#1488;&#1492; &#1489;&#1513;&#1500;&#1497;&#1495;&#1492;. &#1489;&#1491;&#1493;&#1511; &#1488;&#1514; &#1499;&#1514;&#1493;&#1489;&#1514; &#1492;&#1502;&#1497;&#1497;&#1500; &#1489;&#1511;&#1493;&#1491;.";
+        statusEl.textContent = "לא הצלחנו לשלוח כעת. אפשר לשלוח ישירות בוואטסאפ או לנסות שוב.";
       });
     }
 
